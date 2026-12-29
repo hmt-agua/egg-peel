@@ -88,5 +88,5 @@ async function me(m,src,link){const t=ME[m.k]||ME.soc,v=document.createElement('
  tx(TR[m.k].n,450,786,`500 104px ${SF}`,A);t.d.forEach((l,i)=>tx(l,450,858+i*54,M,A));
  tx(`用时 ${m.t} 秒`,190,1000,M,B);tx(`一口气 ${m.r} 片`,450,1000,M,B);tx(`完整 ${m.hp}%`,710,1000,M,B);
  tx('你是什么蛋？来剥一颗',450,1106,'54px '+HF,A);tx(link,450,1158,`400 28px ${SS}`,B);return v}
-const pick=(p,kind,hp)=>kind.tut?(hp<93?'glass':p.mg>5?'late':p.t<8?'fast':p.run>=kind.n-2?'smooth':p.t>28?'zen':p.up>7?'clingy':hp==100&&p.up<4?'perf':'soc'):hp<93?'glass':p.mg>10?'late':p.run>=10?'smooth':p.t/kind.n<1.2?'fast':p.t/kind.n>2.8?'zen':hp==100?'perf':kind.st>=.25?'clingy':'soc';
+const pick=(p,kind,hp)=>hp<93?'glass':p.mg>10?'late':p.run>=10?'smooth':p.t/kind.n<1.2?'fast':p.t/kind.n>2.8?'zen':hp==100?'perf':kind.st>=.25?'clingy':'soc';
 return{ME,me,rel,REL,stage,TR,of,info,face,icon,card,pick,RARE:Object.keys(TR).filter(k=>TR[k].rare)}})();
