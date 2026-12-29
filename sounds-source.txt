@@ -1,0 +1,4 @@
+这些声音都由真实录音剪切而来，没有合成音。
+来源：npm 包 game-sound-effects，opengameart 目录。
+许可：该包声明所有声音为 CC0 1.0（可商用，不需署名），录音来自 OpenGameArt 和 Freesound（FSD50K 中标为 CC0 的片段）。
+逐个文件的原作者清单在该项目仓库的 more-sounds.json。
