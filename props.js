@@ -88,6 +88,8 @@ void main(){vec2 p=vO.xy;float d=yk(p),e=.008,h=smoothstep(0.,.06,d);vec2 g=vec2
  else{vec3 y=mix(vec3(.10,.12,.07),vec3(.32,.30,.16),smoothstep(.12,.02,d));y=mix(y,vec3(.05,.055,.045),smoothstep(.2,.38,d+n*.1));c=mix(c,y,smoothstep(-.02,.03,d));r=mix(.55,.08,h);gl=mix(.7,1.7,h);}
  vec3 o=lit(c,N,Vv,r,ss,gl)+yolk*liq*vec3(.16,.07,.02);o*=mix(1.,.9,smoothstep(.95,1.,vU));gl_FragColor=vec4(tone(o),1.);}`});
 /* 蛋膜：粘壳被拉起时，壳边和蛋白之间扯出来的半透明薄膜。ex.x 0 贴蛋 1 贴壳，ex.y 被拉开的程度 */
+/* 留在蛋白上的膜：哑光、半透明，有细皱，边上发白 */
+const filmMat=()=>new SM({side:T.DoubleSide,transparent:true,depthWrite:true,uniforms:{},vertexShader:'attribute vec3 n0;attribute float ed;varying vec3 vN,vW,vO;varying float e;void main(){e=ed;vO=n0;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:LIGHT+`varying vec3 vN,vW,vO;varying float e;void main(){float w=vn(vO*vec3(26.,70.,26.)),w2=vn(vO*vec3(90.,34.,90.)),f=vn(vO*14.);if(e>.93+.07*f)discard;vec3 N=normalize(vN),V=normalize(cameraPosition-vW);if(dot(N,V)<0.)N=-N;N=normalize(N+(vec3(w,w2,f)-.5)*.42);bool bk=!gl_FrontFacing;vec3 c=lit(mix(vec3(.84,.71,.60),vec3(1.,.93,.85),w*.55+f*.45)*(bk?vec3(1.05,1.03,1.):vec3(.98,.94,.89)),N,V,.4,.5,.7);float a=(bk?.86:.66)+.3*smoothstep(.6,.95,e)+.25*(w-.5);gl_FragColor=vec4(tone(c),clamp(a,.45,.96));}`});
 const skinMat=()=>new SM({side:T.DoubleSide,transparent:true,depthWrite:false,vertexShader:VS.replace('BUMP','0.'),uniforms:{},fragmentShader:HEAD+`void main(){float t=vE.x,k=sin(min(t,1.)*3.1416),m=vn(vO*17.)*.7+vn(vO*39.)*.3,a;
  if(t>1.){float u=t-1.;if(m<u*1.05-.12)discard;a=mix(.85,.45,u);}else{if(m<vE.y*k*mix(.95,.6,vE.z)-.02)discard;a=mix(.92,mix(.4,.62,vE.z),k);}
  vec3 N=normalize(vN);N=normalize(N+(vn3(vO*17.)-.5)*.5);vec3 c=lit(vec3(1.12,1.03,.93),N,normalize(cameraPosition-vW),.14,.9,1.7);gl_FragColor=vec4(tone(c),a);}`});
@@ -225,4 +227,4 @@ const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 /* 整盒鸡蛋纸箱：粉彩纸浆底托，盖子里衬一张格纹包装纸 */
 const SETS={work:'上班蛋',bath:'泡澡蛋'};
 
-return{faceOn,setFace,rare,dino,cutGeo,cutMat,SETS,T,TAU,V,lin,H,surf,norm,rad,LIGHT,skinMat,shellMat,whiteMat,ITEMS,BY,build:(id,l)=>{sd=1234+l;return BY[id].b(l)}}})();
+return{faceOn,setFace,rare,dino,cutGeo,cutMat,SETS,T,TAU,V,lin,H,surf,norm,rad,LIGHT,skinMat,filmMat,shellMat,whiteMat,ITEMS,BY,build:(id,l)=>{sd=1234+l;return BY[id].b(l)}}})();
