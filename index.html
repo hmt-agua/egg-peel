@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>剥蛋壳</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="剥蛋壳"><meta name="theme-color" content="#e6cdb8">
 <meta name="claude:search" content="剥蛋壳是一款真实质感的解压小游戏（egg peeling game）。轻点敲裂蛋壳，按住慢慢拖着剥下来，太快会扯破蛋白、流出蛋黄。剥完按完整度评三颗星，三星可以给蛋装扮，三星蛋能像复活节彩蛋一样染色、画花纹，再戴上小黄鸭、浴缸等卡通配饰，收进粉彩鸡蛋纸箱。暖色影棚光，日韩 ins 风，手机竖屏为主。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&display=swap">
@@ -49,6 +51,7 @@ b{font-weight:600}#items b{display:block}#items .hid img{filter:brightness(0) op
 @media(max-height:660px){#items.dye{display:flex;overflow-x:auto;padding:3px}#items.dye button{flex:none;width:58px}#items.dye img{height:38px}#pal{margin-top:6px}#wells button{width:32px;height:38px}#sw{flex-wrap:nowrap;overflow-x:auto;margin-top:4px;padding:5px 3px}#sw>*{flex:none}#dinfo:empty{display:none}#dress{padding-top:12px}#dress h2{font-size:19px}#tabs{margin:4px 0 6px}#items button{width:72px;padding-bottom:5px}#dinfo{display:none}#lvls{margin-top:6px}#lvls img{width:34px;height:34px}#lvls button{grid-template-columns:34px 1fr}#dress .row{margin-top:7px}}
 @media(max-width:350px){h1{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.sheet,.stars svg.on,#pop.on{animation-duration:.01s;transition:none}#pop.on{animation:pop 1.5s step-end}}
+#hveil{position:absolute;inset:0;background:#4b382c4d}#home p{color:var(--soft)}#home .hh{display:flex;align-items:center;gap:14px}#home .hh img{width:64px;height:64px;border-radius:15px;flex:none}#home ol{list-style:none;counter-reset:n;margin:16px 0 0;padding:0}#home li{counter-increment:n;display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #ead9c9}#home li:before{content:counter(n);flex:none;width:24px;height:24px;border-radius:50%;background:#f0e2d4;font-weight:600;text-align:center;line-height:24px}#home li span{flex:1}#home svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#home ol+p{padding-top:12px;border-top:1px solid #ead9c9}#home textarea{display:block;width:100%;margin-top:14px;padding:10px 12px;border:1.5px solid #dcc7b3;border-radius:12px;background:#fff;color:var(--ink);font-size:16px;line-height:1.4;font-family:inherit;resize:none;-webkit-user-select:text;user-select:text}#home .me{margin-top:10px}#home #he{min-height:1.5em;margin-top:6px;color:var(--acc)}#bkm{margin-left:auto;background:#f0e2d4}
 </style></head><body>
 <canvas id="bg"></canvas><canvas id="gl" tabindex="0" role="application" aria-label="鸡蛋。方向键转动，空格键敲裂或剥下正中间的壳"></canvas>
 <header id="hd"><div><h1 id="ttl">剥蛋壳</h1><p id="sub"></p></div><div><button id="boxb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18l-1.6 7.2a1.5 1.5 0 0 1-1.5 1.1H6.1a1.5 1.5 0 0 1-1.5-1.1z"/><path d="M5 11c0-3 1.300-5 2.700-5s2.600 2 2.600 5M13.700 11c0-3 1.200-5 2.600-5s2.700 2 2.700 5M9.400 11c0-3.800 1.200-6 2.600-6s2.600 2.200 2.600 6"/></svg>纸箱</button><button id="snd" aria-pressed="true" aria-label="声音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div></header>
@@ -69,4 +72,5 @@ b{font-weight:600}#items b{display:block}#items .hid img{filter:brightness(0) op
 <script src="sounds.js"></script>
 <script src="images.js"></script>
 <script src="game.js"></script>
+<script src="home.js"></script>
 </body></html>
